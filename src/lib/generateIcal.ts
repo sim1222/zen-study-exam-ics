@@ -1,9 +1,13 @@
-import { createEvents, type EventAttributes } from "ics";
+import { createEvents, type DateArray, type EventAttributes } from "ics";
 import type { ExamSeat } from "../types/examSeats";
-import moment from "moment";
 
-function parseDate(date: Date) {
-	return moment(date).format('YYYY-M-D-H-m').split("-").map((a) => parseInt(a))
+function parseDate(date: Date): DateArray {
+	const year = date.getFullYear();
+	const month = date.getMonth() + 1;
+	const day = date.getDate();
+	const hour = date.getHours();
+	const minute = date.getMinutes();
+	return [year, month, day, hour, minute];
 }
 
 export function generateIcal(examSeats: ExamSeat[]) {

@@ -1,13 +1,13 @@
 import { css } from "@emotion/css";
-import { generateIcal } from "../lib/generateIcal";
 import Button from "../components/button";
 import Link from "../components/link";
+import { generateIcal } from "../lib/generateIcal";
 
 export default function ResultPage() {
 	const ical = generateIcal(
 		examSeatsCache?.exam_seats.filter(
-			(seat) => seat.detail.exam_type !== "system_test"
-		) || []
+			(seat) => seat.detail.exam_type !== "system_test",
+		) || [],
 	);
 	function downloadIcs() {
 		const blob = new Blob([ical], { type: "text/calendar" });

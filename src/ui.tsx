@@ -1,10 +1,8 @@
 import { css } from "@emotion/css";
-import { exit } from "./lib/utils";
-import Button from "./components/button";
 import { render } from "hono/jsx/dom";
-import MainPage from "./pages/main";
-import { navigate, Router } from "./lib/router";
 import Header from "./components/header";
+import { navigate, Router } from "./lib/router";
+import MainPage from "./pages/main";
 
 export function createUI() {
 	const root = document.createElement("div");

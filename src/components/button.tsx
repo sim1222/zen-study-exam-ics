@@ -24,7 +24,7 @@ export default function Button({
 		}
 	`;
 	return (
-		<button className={classNames(style, className)} {...props} >
+		<button className={classNames(style, className)} {...props}>
 			{children}
 		</button>
 	);

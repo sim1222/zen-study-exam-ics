@@ -5,5 +5,5 @@ export const colors = {
 	secondaryDark: "#b3e0ff",
 	danger: "#ff4d4f",
 	border: "#e1e1e1",
-	none: "#edfaff"
+	none: "#edfaff",
 };

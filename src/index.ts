@@ -1,9 +1,5 @@
 import { createUI } from "./ui";
 
-
-
-
-
 (async () => {
 	const url = new URL(document.location.href);
 	if (url.hostname !== "app.exam.zenstudy.jp") {

@@ -1,7 +1,7 @@
 import { css } from "@emotion/css";
 import Button from "../components/button";
-import { exit } from "../lib/utils";
 import { navigate } from "../lib/router";
+import { exit } from "../lib/utils";
 import SecondPage from "./second";
 
 export default function MainPage() {
@@ -16,7 +16,11 @@ export default function MainPage() {
 					gap: 0.5rem;
 				`}
 			>
-				<Button id="fetch-exam-seats" type="button" onClick={() => navigate(<SecondPage />)}>
+				<Button
+					id="fetch-exam-seats"
+					type="button"
+					onClick={() => navigate(<SecondPage />)}
+				>
 					Proceed
 				</Button>
 				<Button

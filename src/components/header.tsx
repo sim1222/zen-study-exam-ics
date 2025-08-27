@@ -1,15 +1,17 @@
 import { css } from "@emotion/css";
-import Button from "./button";
 import { exit } from "../lib/utils";
+import Button from "./button";
 
 export default function Header() {
 	return (
-		<header className={css`
+		<header
+			className={css`
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
 			margin-bottom: 16px;
-		`}>
+		`}
+		>
 			<h1
 				className={css`
 					font-size: 24px;
@@ -17,7 +19,7 @@ export default function Header() {
 					margin-bottom: 12px;
 				`}
 			>
-				ZenStudy Exam ical Generator
+				ZENStudy Exam iCal Generator
 			</h1>
 			<Button onClick={() => exit()} color="none">
 				X

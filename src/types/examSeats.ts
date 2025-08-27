@@ -7,10 +7,10 @@ export interface ExamSeat {
 	id: string;
 	status: string;
 	subject_name: string;
-	question_set_name: any;
+	question_set_name: unknown;
 	faculty_member_names: string[];
 	time_limit_minutes: number;
-	session_started_at: any;
+	session_started_at: unknown;
 	detail: Detail;
 	exam_taker: User;
 	reason?: string;
@@ -31,6 +31,6 @@ export interface User {
 	student_id_number: string;
 	name: string;
 	email: string;
-	last_camera_configured_at: any | null;
-	roles?: any[];
+	last_camera_configured_at: unknown | null;
+	roles?: unknown[];
 }
