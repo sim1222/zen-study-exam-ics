@@ -6,7 +6,6 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>ZENStudy Exam iCal Generator</title>
 	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-	<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
 
 </head>
 
@@ -16,10 +15,12 @@
 			ZENStudy Exam iCal Generator
 		</h1>
 		<div class="flex flex-col items-center w-fit">
-			<textarea id="output" class="w-xl h-32 p-2 border border-gray-300 rounded" readOnly></textarea>
+			<p class="self-start">Bootstrap Code:</p>
+			<textarea id="output" class="w-2xl h-24 p-2 border border-gray-300 rounded" readOnly></textarea>
 			<button id="copy-button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold p-2 rounded self-end">
+				<p id="status" class="inline"></p>
 				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-					class="bi bi-clipboard" viewBox="0 0 16 16">
+					class="bi bi-clipboard inline" viewBox="0 0 16 16">
 					<path
 						d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z" />
 					<path
@@ -40,30 +41,19 @@
 	</main>
 
 	<script>
-		// Initialize clipboard.js
-		var clipboard = new ClipboardJS('.btn');
-
-		clipboard.on('success', function (e) {
-			console.log(e);
-		});
-
-		clipboard.on('error', function (e) {
-			console.log(e);
-		});
-
-		var a = `(function () {
-			var s = document.createElement("script");
-			s.src = "https://chunirec.net/js/updr.js";
-			document.body.appendChild(s);
-		})();
-		`;
+		var a = `(() => {var s = document.createElement("script");s.src = "https://zen-study-exam-ics.pages.dev/index.js";document.body.appendChild(s);})();`;
 
 		const output = document.getElementById("output");
 		output.value = a;
 
 		const copyButton = document.getElementById("copy-button");
 		copyButton.addEventListener("click", function () {
-			clipboard.
+			navigator.clipboard.writeText(output.value).then(function () {
+				document.getElementById("status").innerText = "Copied";
+			}, function (err) {
+				document.getElementById("status").innerText = "Failed";
+				console.error('Async: Could not copy text: ', err);
+			});
 		});
 	</script>
 </body>

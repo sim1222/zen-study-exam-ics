@@ -1,3 +1,5 @@
+import { $ } from "bun";
+
 const build = await Bun.build({
 	entrypoints: ["./src/index.ts"],
 	outdir: "./dist",
@@ -5,9 +7,4 @@ const build = await Bun.build({
 	minify: true,
 });
 
-console.log(build);
-
-const urlEncoded = encodeURIComponent((await build.outputs[0]?.text()) ?? "");
-const executable = `javascript:${urlEncoded}`;
-
-await Bun.write("./dist/executable.js", executable);
+await $`cp -r ./public/* ./dist`;
