@@ -41,10 +41,13 @@
 	</main>
 
 	<script>
-		var a = `(() => {var s = document.createElement("script");s.src = "https://zen-study-exam-ics.pages.dev/index.js";document.body.appendChild(s);})();`;
+		fetch("index.js").then(res => res.text()).then(code => {
+			const codeBase64 = btoa(code);
+			var a = `(() => {var b = "${codeBase64}";var c = atob(b);var s = document.createElement("script");s.innerHTML = c;document.body.appendChild(s);})();`;
 
-		const output = document.getElementById("output");
-		output.value = a;
+			const output = document.getElementById("output");
+			output.value = a;
+		});
 
 		const copyButton = document.getElementById("copy-button");
 		copyButton.addEventListener("click", function () {
