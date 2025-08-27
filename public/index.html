@@ -42,8 +42,8 @@
 
 	<script>
 		fetch("index.js").then(res => res.text()).then(code => {
-			const codeBase64 = btoa(code);
-			var a = `(() => {var b = "${codeBase64}";var c = atob(b);var s = document.createElement("script");s.innerHTML = c;document.body.appendChild(s);})();`;
+			const codeBase64 = btoa(encodeURIComponent(code));
+			var a = `(() => {var b = "${codeBase64}";var c = decodeURIComponent(atob(b));var s = document.createElement("script");s.innerHTML = c;document.body.appendChild(s);})();`;
 
 			const output = document.getElementById("output");
 			output.value = a;
