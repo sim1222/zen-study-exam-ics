@@ -7,7 +7,7 @@ import SecondPage from "./second";
 export default function MainPage() {
 	return (
 		<div>
-			<p>If you continue, you agree to send the API request.</p>
+			<p>続行した場合は、APIリクエストを単位認定試験のサーバーに送信することに同意したことになります。</p>
 			<div
 				className={css`
 					margin-top: 1rem;
@@ -21,7 +21,7 @@ export default function MainPage() {
 					type="button"
 					onClick={() => navigate(<SecondPage />)}
 				>
-					Proceed
+					続行
 				</Button>
 				<Button
 					id="fetch-exam-seats"
@@ -29,7 +29,7 @@ export default function MainPage() {
 					color="none"
 					onClick={() => exit()}
 				>
-					Exit
+					閉じる
 				</Button>
 			</div>
 		</div>

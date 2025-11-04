@@ -26,7 +26,7 @@ export default function ResultPage() {
 				icsのインポートに対応したカレンダーアプリケーションに予定を追加できます。
 			</p>
 			<p>新規カレンダーを作成し、インポートすることをお勧めします。</p>
-			<p>以下のリンクから、Googleカレンダーにインポートできます。</p>
+			<p>以下のリンクから、icsをダウンロードし、Googleカレンダーにインポートできます。</p>
 			<Button onClick={downloadIcs}>Download ics ↓</Button>
 			<Link
 				href="https://calendar.google.com/calendar/r/settings/export?pli=1"
